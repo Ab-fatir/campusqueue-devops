@@ -8,7 +8,7 @@ pipeline {
     timeout(time: 90, unit: 'MINUTES')
   }
   parameters {
-    string(name: 'HUB', defaultValue: '', description: 'Docker Hub user')
+    string(name: 'HUB', defaultValue: 'abdulfatir', description: 'Docker Hub user')
   }
   environment {
     DB_PASSWORD = credentials('cq-db-password')
