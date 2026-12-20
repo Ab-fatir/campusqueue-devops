@@ -1,0 +1,25 @@
+name: cq029
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes: [tickets:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+  store:
+    image: ${PREFIX:-cq029}-store:${TAG:-dev}
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+    restart: on-failure
+  queueapi:
+    image: ${PREFIX:-cq029}-queueapi:${TAG:-dev}
+  web:
+    image: ${PREFIX:-cq029}-web:${TAG:-dev}
+    ports: ["127.0.0.1:18029:8000"]
+volumes:
+  tickets: {}

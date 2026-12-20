@@ -1,0 +1,6 @@
+*
+!common.py
+!web/
+!queueapi/
+!store/
+**/__pycache__

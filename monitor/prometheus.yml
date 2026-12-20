@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+- job_name: web
+  static_configs:
+  - targets:
+    - web:8000
+- job_name: queueapi
+  static_configs:
+  - targets:
+    - queueapi:8000
+- job_name: store
+  static_configs:
+  - targets:
+    - store:8000

@@ -1,0 +1,24 @@
+grafana:
+  defaultDashboardsEnabled: false
+  sidecar:
+    dashboards:
+      enabled: true
+  additionalDataSources: []
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 10s
+    serviceMonitorSelectorNilUsesHelmValues: false
+    additionalScrapeConfigs:
+      - job_name: campus
+        kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names: [cq029]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            regex: web|queueapi|store
+            action: keep
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            target_label: job
+alertmanager:
+  enabled: false
