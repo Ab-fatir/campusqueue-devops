@@ -5,6 +5,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY common.py queueapi/app.py ./
 RUN python -m compileall -q .
 FROM build AS test
+RUN pip install --no-cache-dir pytest==8.4.2
 COPY queueapi/test_app.py .
 CMD ["python","-m","unittest","-v"]
 FROM build AS runtime

@@ -56,6 +56,8 @@ pipeline {
       steps {
         script {
           docker.withRegistry('https://index.docker.io/v1/', 'dockerhub') {
+            docker.build("${env.PREFIX}-web:${env.TAG}-v2",
+              "--build-arg RELEASE=v2 -f web/Dockerfile .").push()
             services.each { s ->
               docker.build("${env.PREFIX}-${s}:${env.TAG}",
                 "-f ${s}/Dockerfile .").push()

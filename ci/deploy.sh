@@ -1,4 +1,8 @@
 set -euo pipefail
+if minikube profile list -o json | grep -q tallat029; then
+  echo "Reserved profile already exists. Use a clean dedicated agent."
+  exit 1
+fi
 minikube start -p tallat029 --driver=docker --keep-context --addons=metrics-server
 touch results/cluster-started
 k() { kubectl --context tallat029 -n cq029 "$@"; }

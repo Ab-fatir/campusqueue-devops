@@ -1,3 +1,4 @@
+import os
 import requests
 from flask import request, render_template_string, redirect
 from common import app, serve
@@ -13,7 +14,7 @@ input,button{font:inherit;padding:13px;border:1px solid #749594}
 input{width:64%}button{background:#106958;color:white;cursor:pointer}
 p{padding:12px;background:#eef6f4}b{margin-right:25px;color:#106958}
 </style>
-<main><small>STUDENT SERVICES / HELP DESK</small><h1>CampusQueue</h1>
+<main><small>STUDENT SERVICES / HELP DESK / {{ release }}</small><h1>CampusQueue</h1>
 <form method="post"><input required name="topic" maxlength="60" placeholder="What do you need help with?">
 <button>Join queue</button></form>
 {% if error %}<strong>{{error}}</strong>{% endif %}
@@ -28,11 +29,13 @@ def index():
         result = requests.post(URL, json={"topic": request.form["topic"]}, timeout=6)
         if result.status_code == 201:
             return redirect("/", 303)
-        result.raise_for_status() if result.status_code != 400 else None
+        if result.status_code != 400:
+            result.raise_for_status()
         error = result.json()["error"]
     result = requests.get(URL, timeout=6)
     result.raise_for_status()
-    return render_template_string(PAGE, items=result.json(), error=error)
+    return render_template_string(PAGE, items=result.json(), error=error,
+                                  release=os.getenv("RELEASE", "v1"))
 
 if __name__ == "__main__":
     serve()
